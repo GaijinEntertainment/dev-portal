@@ -75,6 +75,7 @@
 <li class="toctree-l1 current"><a class="reference internal" href="index.html">Dev Portal Interface</a><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="environments.html">Workspaces: Environments</a></li>
 <li class="toctree-l2"><a class="reference internal" href="services.html">Workspaces: Services</a></li>
+<li class="toctree-l2"><a class="reference internal" href="store.html">Store</a></li>
 <li class="toctree-l2"><a class="reference internal" href="workspace_configs.html">Workspace Configs</a></li>
 <li class="toctree-l2"><a class="reference internal" href="workspace_configs.html#navigate-to-an-include-from-a-config">Navigate to an Include from a Config</a></li>
 <li class="toctree-l2"><a class="reference internal" href="deploy.html">Deploy Configs</a></li>
@@ -99,7 +100,12 @@
 <li class="toctree-l6"><a class="reference internal" href="#important-actions">Important Actions</a></li>
 <li class="toctree-l6"><a class="reference internal" href="#safe-actions">Safe Actions</a></li>
 <li class="toctree-l6"><a class="reference internal" href="#actions-description">Actions Description</a></li>
-<li class="toctree-l6"><a class="reference internal" href="#id1">Favorite Actions</a></li>
+<li class="toctree-l6"><a class="reference internal" href="#single-user-favorite-actions">Favorite Actions</a></li>
+<li class="toctree-l6"><a class="reference internal" href="#execute-action">Execute Action</a></li>
+<li class="toctree-l6"><a class="reference internal" href="#action-presets">Action Presets</a><ul>
+<li class="toctree-l7"><a class="reference internal" href="#manage-presets">Manage Presets</a></li>
+</ul>
+</li>
 <li class="toctree-l6"><a class="reference internal" href="#profile-admin-actions">Profile Admin Actions</a></li>
 </ul>
 </li>
@@ -118,11 +124,11 @@
 </ul>
 </li>
 <li class="toctree-l4"><a class="reference internal" href="#bans">Bans</a><ul>
-<li class="toctree-l5"><a class="reference internal" href="#id2">Bans</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#id3">Bans</a><ul>
 <li class="toctree-l6"><a class="reference internal" href="#load-bans">Load Bans</a></li>
 <li class="toctree-l6"><a class="reference internal" href="#ban-fields-description">Ban Fields Description</a></li>
 <li class="toctree-l6"><a class="reference internal" href="#expand-bans">Expand Bans</a><ul>
-<li class="toctree-l7"><a class="reference internal" href="#id3">Add Parameters as Table Columns</a></li>
+<li class="toctree-l7"><a class="reference internal" href="#id4">Add Parameters as Table Columns</a></li>
 </ul>
 </li>
 <li class="toctree-l6"><a class="reference internal" href="#add-ban">Add Ban</a><ul>
@@ -136,7 +142,7 @@
 <li class="toctree-l5"><a class="reference internal" href="#complaints-offender">Complaints (Offender)</a><ul>
 <li class="toctree-l6"><a class="reference internal" href="#filter-complaints">Filter Complaints</a></li>
 <li class="toctree-l6"><a class="reference internal" href="#expand-complaints">Expand Complaints</a><ul>
-<li class="toctree-l7"><a class="reference internal" href="#id4">Add Parameters as Table Columns</a></li>
+<li class="toctree-l7"><a class="reference internal" href="#id5">Add Parameters as Table Columns</a></li>
 </ul>
 </li>
 <li class="toctree-l6"><a class="reference internal" href="#add-ban-on-complaint">Add Ban on Complaint</a></li>
@@ -167,8 +173,8 @@
 </ul>
 </li>
 <li class="toctree-l4"><a class="reference internal" href="#my-favorite-actions">My Favorite Actions</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#id5">User Data</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#id6">Bans</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id6">User Data</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id7">Bans</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="#banhammer">Banhammer</a><ul>
@@ -182,7 +188,7 @@
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="#action-history">Action History</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#id7">Load Data</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id8">Load Data</a></li>
 </ul>
 </li>
 </ul>
@@ -197,6 +203,7 @@
 <li class="toctree-l2"><a class="reference internal" href="console.html">Console</a></li>
 <li class="toctree-l2"><a class="reference internal" href="tables.html">Tables</a></li>
 <li class="toctree-l2"><a class="reference internal" href="timerange.html">Time range</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ui_settings.html">UI Settings</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../../back/configs_format/index.html">Dev Portal Configs Reference</a></li>
@@ -338,7 +345,10 @@ inspect nested keys and values:</p>
 <section id="search-within-user-data">
 <h4>Search Within User Data<a class="headerlink" href="#search-within-user-data" title="Link to this heading"></a></h4>
 <p>To search for parameters or values, enter your query into the search field above
-the tree:</p>
+the tree. The first button in the toolbar (<strong>Show as code</strong> /
+<strong>Show as tree</strong>) switches the data between the tree and a read-only code view;
+in the code view, the search field is hidden, so use the editor search
+(<strong>Ctrl+F</strong>) instead:</p>
 <a class="reference internal image-reference" href="../../_images/user_man_single_search_in_tree.png"><img alt="Search user parameters" class="align-center" src="../../_images/user_man_single_search_in_tree.png" style="width: 60em;" />
 </a>
 <div class="admonition note">
@@ -482,15 +492,18 @@ operational impact are visually marked in <strong>red</strong>:</p>
 </a>
 </section>
 <section id="actions-description">
-<h5>Actions Description<a class="headerlink" href="#actions-description" title="Link to this heading"></a></h5>
+<span id="id1"></span><h5>Actions Description<a class="headerlink" href="#actions-description" title="Link to this heading"></a></h5>
 <p>To view an action’s description, click the button</p>
 <a class="reference internal image-reference" href="../../_images/user_man_single_actions_descriptions.png"><img alt="Safe actions" class="align-center" src="../../_images/user_man_single_actions_descriptions.png" style="width: 75em;" />
 </a>
 </section>
-<section id="id1">
-<h5>Favorite Actions<a class="headerlink" href="#id1" title="Link to this heading"></a></h5>
+<section id="single-user-favorite-actions">
+<span id="id2"></span><h5>Favorite Actions<a class="headerlink" href="#single-user-favorite-actions" title="Link to this heading"></a></h5>
 <p>Frequently used actions can be pinned to the <strong>Favorite Actions</strong> block for
 quick access.</p>
+<p>Favorite actions are saved separately for each project, and are shared by all
+environments of the project. They are stored in your user settings on the
+server and are available in any browser. They are not shared with other users.</p>
 <p>To <strong>add</strong> an action to favorites, click the <strong>Add to favorite actions</strong> icon
 next to the action:</p>
 <a class="reference internal image-reference" href="../../_images/user_man_single_add_to_favorite_actions.png"><img alt="Important actions" class="align-center" src="../../_images/user_man_single_add_to_favorite_actions.png" style="width: 30em;" />
@@ -501,6 +514,78 @@ icon:</p>
 <a class="reference internal image-reference" href="../../_images/user_man_single_remove_from_favorite_actions.png"><img alt="Favorite actions" class="align-center" src="../../_images/user_man_single_remove_from_favorite_actions.png" style="width: 75em;" />
 </a>
 </section>
+<section id="execute-action">
+<h5>Execute Action<a class="headerlink" href="#execute-action" title="Link to this heading"></a></h5>
+<p>To execute an action, expand it, fill in the action parameters in JSON format,
+and click <strong>Send action</strong>.</p>
+<a class="reference internal image-reference" href="../../_images/user_man_single_send_admin_actions.png"><img alt="Send action" class="align-center" src="../../_images/user_man_single_send_admin_actions.png" style="width: 60em;" />
+</a>
+<ul class="simple">
+<li><p><strong>Send action</strong> (1) — executes the action with the specified parameters.</p></li>
+<li><p><strong>Reset to default</strong> (2) — resets the action parameters to the default
+values.</p></li>
+<li><p><strong>Presets</strong> (3) — opens the presets menu. For more information, see
+<a class="reference internal" href="#action-presets">Action Presets</a>.</p></li>
+<li><p><strong>Add to favorite actions</strong> (4) — adds the action to
+<a class="reference internal" href="#single-user-favorite-actions">Favorite Actions</a>.</p></li>
+</ul>
+<p>The result of the executed action is displayed in the console output:</p>
+<a class="reference internal image-reference" href="../../_images/user_man_single_admin_actions_result.png"><img alt="Send action result" class="align-center" src="../../_images/user_man_single_admin_actions_result.png" style="width: 75em;" />
+</a>
+</section>
+<section id="action-presets">
+<h5>Action Presets<a class="headerlink" href="#action-presets" title="Link to this heading"></a></h5>
+<p>A preset is a saved set of action parameters. Use presets to quickly fill in
+the parameters of frequently executed actions.</p>
+<p>Presets are saved separately for each action and project, and are shared by
+all environments of the project. On the services actions pages, presets are
+saved for the service, whichever of its pages they were saved on. Presets are
+stored in your user settings on the server and are available in any browser.
+They are not shared with other users.</p>
+<a class="reference internal image-reference" href="../../_images/user_man_single_actions_presets.png"><img alt="Action presets" class="align-center" src="../../_images/user_man_single_actions_presets.png" style="width: 25em;" />
+</a>
+<ul class="simple">
+<li><p><strong>Save current as preset</strong> (1) — saves the current action parameters as a
+preset with the name entered in the <strong>Preset name</strong> field. If a preset with
+this name already exists, the button changes to <strong>Update preset</strong> and
+overwrites it.</p></li>
+<li><p><strong>Manage presets</strong> (2) — opens the preset management window. Available if
+at least one preset is saved.</p></li>
+<li><p>Saved preset (3) — click a preset in the list to fill in the action
+parameters from it, same as <strong>Apply to form</strong> in the preset management
+window.</p></li>
+<li><p><strong>Delete preset</strong> (4) — deletes the preset after confirmation.</p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Preset limitations:</p>
+<ul class="simple">
+<li><p>Up to 10 presets can be saved for each action.</p></li>
+<li><p>Presets can be saved for up to 50 actions on a page (or service), on up to
+50 pages and services in a project, and in up to 50 projects.</p></li>
+<li><p>Preset names must be unique within an action.</p></li>
+<li><p>Preset names must not exceed 64 characters.</p></li>
+<li><p>Preset parameters must not exceed 2000 characters.</p></li>
+<li><p>All your user settings, presets included, must not exceed 256 KB
+(262144 bytes) in total, so this limit can be reached before the limits
+above; a save that would exceed it is rejected with an error.</p></li>
+</ul>
+</div>
+<section id="manage-presets">
+<h6>Manage Presets<a class="headerlink" href="#manage-presets" title="Link to this heading"></a></h6>
+<p>The preset management window lists all presets saved for the action. The
+window header shows the number of saved presets and the maximum allowed
+number, for example <code class="docutils literal notranslate"><span class="pre">1/10</span></code>.</p>
+<a class="reference internal image-reference" href="../../_images/user_man_single_manage_preset.png"><img alt="Manage presets" class="align-center" src="../../_images/user_man_single_manage_preset.png" style="width: 30em;" />
+</a>
+<p>Click a preset to expand it. In the expanded preset, you can:</p>
+<ul class="simple">
+<li><p>Edit the preset name and parameters, then click <strong>Save changes</strong>.</p></li>
+<li><p>Click <strong>Apply to form</strong> to fill in the action parameters from the preset.</p></li>
+<li><p>Click <strong>Delete</strong> to delete the preset.</p></li>
+</ul>
+</section>
+</section>
 <section id="profile-admin-actions">
 <h5>Profile Admin Actions<a class="headerlink" href="#profile-admin-actions" title="Link to this heading"></a></h5>
 <p>To enable <strong>profile</strong> actions in the admin panel, the action definition in
@@ -510,17 +595,6 @@ daScript must include the <code class="docutils literal notranslate"><span class
 <p>For more information, see:
 <a class="reference internal" href="../../back/configs_format/profile-scripts.html#script-structure"><span class="std std-ref">Action declaration on daScript</span></a>.</p>
 </div>
-<p>To execute a profile action:</p>
-<ol class="arabic simple">
-<li><p>Select the action, for example: <code class="docutils literal notranslate"><span class="pre">das.admin_add</span></code>.</p></li>
-<li><p>Fill in the required action parameters: <code class="docutils literal notranslate"><span class="pre">2</span></code>.</p></li>
-<li><p>Click <strong>Send action</strong>.</p></li>
-</ol>
-<a class="reference internal image-reference" href="../../_images/user_man_single_send_admin_actions.png"><img alt="Send action" class="align-center" src="../../_images/user_man_single_send_admin_actions.png" style="width: 25em;" />
-</a>
-<p>The result of the executed action is displayed in the console output:</p>
-<a class="reference internal image-reference" href="../../_images/user_man_single_admin_actions_result.png"><img alt="Send action result" class="align-center" src="../../_images/user_man_single_admin_actions_result.png" style="width: 75em;" />
-</a>
 <!-- #### Userstat Admin Actions -->
 <!-- Not supported yet, will be added nearest time. -->
 </section>
@@ -607,25 +681,31 @@ tabs for each category:</p>
 <p>The visibility and ordering of columns follow the settings defined in
 <a class="reference internal" href="tables.html#table-settings"><span class="std std-ref">Table Settings</span></a>.</p>
 </div>
-<section id="id2">
-<h4>Bans<a class="headerlink" href="#id2" title="Link to this heading"></a></h4>
+<section id="id3">
+<h4>Bans<a class="headerlink" href="#id3" title="Link to this heading"></a></h4>
 <section id="load-bans">
 <h5>Load Bans<a class="headerlink" href="#load-bans" title="Link to this heading"></a></h5>
 <p>To load ban records:</p>
 <ol class="arabic simple">
-<li><p>Select the desired <a class="reference internal" href="timerange.html"><span class="std std-doc">Time Range</span></a>.</p></li>
-<li><p>Enter any <strong>filter values</strong>.</p></li>
-<li><p>Choose whether to ignore the ban end date.</p></li>
+<li><p>Select the desired <a class="reference internal" href="timerange.html"><span class="std std-doc">Time Range</span></a> <strong>(1)</strong>.</p></li>
+<li><p>Enter any <strong>filter values</strong> <strong>(2)</strong>.</p></li>
+<li><p>Choose whether to ignore the ban end date <strong>(3)</strong>.</p></li>
 </ol>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>Penalty <code class="docutils literal notranslate"><span class="pre">start</span></code> and <code class="docutils literal notranslate"><span class="pre">till</span></code> dates must be within the selected range. When the <code class="docutils literal notranslate"><span class="pre">infinite</span> <span class="pre">penalties</span></code> filter is enabled, the <code class="docutils literal notranslate"><span class="pre">till</span></code> date is ignored.</p>
 </div>
 <ol class="arabic simple" start="4">
-<li><p>Click the <strong>Load</strong> button.</p></li>
+<li><p>Click the <strong>Load</strong> button <strong>(4)</strong>.</p></li>
 </ol>
 <a class="reference internal image-reference" href="../../_images/user_man_single_bans_load.png"><img alt="Load bans data with filters" class="align-center" src="../../_images/user_man_single_bans_load.png" style="width: 75em;" />
 </a>
+<p>The <strong>Rename</strong> button <strong>(5)</strong> blocks the user’s current nickname and renames
+the user. Click the button and confirm the action. The change is applied
+globally across all environments. On the Load Bans panel, the button is
+available after a user with a nickname is loaded. In the user details modal
+window, the button is always shown. Requires the <code class="docutils literal notranslate"><span class="pre">can_ban_nick</span></code> permission. Without it, the button is
+disabled.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>By default, filters are empty and all bans are displayed for the entire period.</p>
@@ -750,8 +830,8 @@ tabs for each category:</p>
 <strong>Expand Row</strong> icon:</p>
 <a class="reference internal image-reference" href="../../_images/user_man_single_bans_expanded_data.png"><img alt="Expanded ban row with details" class="align-center" src="../../_images/user_man_single_bans_expanded_data.png" style="width: 75em;" />
 </a>
-<section id="id3">
-<h6>Add Parameters as Table Columns<a class="headerlink" href="#id3" title="Link to this heading"></a></h6>
+<section id="id4">
+<h6>Add Parameters as Table Columns<a class="headerlink" href="#id4" title="Link to this heading"></a></h6>
 <p>To add a parameter from expanded data as a table column, click the <strong>Eye</strong> icon:</p>
 <a class="reference internal image-reference" href="../../_images/user_man_single_bans_expand_data_visibility.png"><img alt="Add ban parameter as table column" class="align-center" src="../../_images/user_man_single_bans_expand_data_visibility.png" style="width: 55em;" />
 </a>
@@ -842,8 +922,8 @@ tabs for each category:</p>
 </a>
 <a class="reference internal image-reference" href="../../_images/user_man_single_compl_expanded_data_opened.png"><img alt="Complaint details opened" class="align-center" src="../../_images/user_man_single_compl_expanded_data_opened.png" style="width: 75em;" />
 </a>
-<section id="id4">
-<h6>Add Parameters as Table Columns<a class="headerlink" href="#id4" title="Link to this heading"></a></h6>
+<section id="id5">
+<h6>Add Parameters as Table Columns<a class="headerlink" href="#id5" title="Link to this heading"></a></h6>
 <p>To add a parameter from the expanded data as a table column, click the <strong>Eye</strong>
 icon:</p>
 <a class="reference internal image-reference" href="../../_images/user_man_single_compl_expanded_data_visibility.png"><img alt="Add complaint parameter as table column" class="align-center" src="../../_images/user_man_single_compl_expanded_data_visibility.png" style="width: 75em;" />
@@ -976,13 +1056,27 @@ multiple user identifiers:</p>
 </div>
 <p>After the identifiers are provided, all selected actions will be applied to
 every user included in the list.</p>
-<p>After executing actions for the provided user IDs, a results window will appear
-displaying the execution status for each user individually.</p>
-<a class="reference internal image-reference" href="../../_images/user_man_multi_user_results.png"><img alt="Multiple users actions results" class="align-center" src="../../_images/user_man_multi_user_results.png" style="width: 25em;" />
+<p>While the actions are running, a progress window is displayed.</p>
+<a class="reference internal image-reference" href="../../_images/user_man_multi_user_progress.png"><img alt="Multiple users actions progress" class="align-center" src="../../_images/user_man_multi_user_progress.png" style="width: 60em;" />
 </a>
 <ul class="simple">
-<li><p><strong>(1)</strong> — button to copy the results to the clipboard</p></li>
-<li><p><strong>(2)</strong> — action execution results</p></li>
+<li><p><strong>(1)</strong> — progress bar with the number of processed, succeeded, and failed
+user IDs and the average request time.</p></li>
+<li><p><strong>(2)</strong> — <strong>Abort</strong> button. Stops processing: the remaining user IDs are
+skipped, and the results for already processed IDs are kept.</p></li>
+</ul>
+<p>When all actions are completed, a results window appears with the execution
+status for each user.</p>
+<a class="reference internal image-reference" href="../../_images/user_man_multi_user_results.png"><img alt="Multiple users actions results" class="align-center" src="../../_images/user_man_multi_user_results.png" style="width: 60em;" />
+</a>
+<ul class="simple">
+<li><p><strong>(1)</strong> — results summary: the number of completed and failed user IDs and
+the average request time.</p></li>
+<li><p><strong>(2)</strong> — filters: <strong>All</strong>, <strong>Completed</strong>, and <strong>Failed</strong>.</p></li>
+<li><p><strong>(3)</strong> — <strong>Copy failed ids</strong> button. Copies the list of failed user IDs to
+the clipboard.</p></li>
+<li><p><strong>(4)</strong> — <strong>Copy to buffer</strong> button. Copies the results shown with the
+current filter to the clipboard.</p></li>
 </ul>
 <section id="load-ids-from-csv-file">
 <h4>Load IDs from CSV File<a class="headerlink" href="#load-ids-from-csv-file" title="Link to this heading"></a></h4>
@@ -1014,20 +1108,24 @@ userid list</strong> field:</p>
 <h3>My Favorite Actions<a class="headerlink" href="#my-favorite-actions" title="Link to this heading"></a></h3>
 <div class="admonition seealso">
 <p class="admonition-title">See also</p>
-<p>For more information, see
-<a class="reference internal" href="#actions">Actions</a>.</p>
+<p>For more information, see:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#actions">Actions</a></p></li>
+<li><p><a class="reference internal" href="#actions-description">Actions Description</a></p></li>
+<li><p><a class="reference internal" href="#single-user-favorite-actions">Favorite Actions</a></p></li>
+</ul>
 </div>
 </section>
-<section id="id5">
-<h3>User Data<a class="headerlink" href="#id5" title="Link to this heading"></a></h3>
+<section id="id6">
+<h3>User Data<a class="headerlink" href="#id6" title="Link to this heading"></a></h3>
 <div class="admonition seealso">
 <p class="admonition-title">See also</p>
 <p>For more information, see
 <a class="reference internal" href="#user-data">User Data</a>.</p>
 </div>
 </section>
-<section id="id6">
-<h3>Bans<a class="headerlink" href="#id6" title="Link to this heading"></a></h3>
+<section id="id7">
+<h3>Bans<a class="headerlink" href="#id7" title="Link to this heading"></a></h3>
 <div class="admonition seealso">
 <p class="admonition-title">See also</p>
 <p>For more information, see
@@ -1050,12 +1148,36 @@ users. Data is organized into separate tabs for each category:</p>
 <h3>Load Offenders<a class="headerlink" href="#load-offenders" title="Link to this heading"></a></h3>
 <p>To load offenders records:</p>
 <ol class="arabic simple">
-<li><p>Select the desired <a class="reference internal" href="timerange.html"><span class="std std-doc">Time Range</span></a>.</p></li>
-<li><p>Enter any <strong>filter values</strong>.</p></li>
-<li><p>Click the <strong>Load</strong> button.</p></li>
+<li><p>Select the desired <a class="reference internal" href="timerange.html"><span class="std std-doc">Time Range</span></a> <strong>(1)</strong>.</p></li>
+<li><p>Enter any <strong>filter values</strong> <strong>(2)</strong>.</p></li>
+<li><p>Click the <strong>Load</strong> button <strong>(3)</strong>.</p></li>
 </ol>
 <a class="reference internal image-reference" href="../../_images/user_man_banhammer_offenders_load.png"><img alt="Load offenders" class="align-center" src="../../_images/user_man_banhammer_offenders_load.png" style="width: 55em;" />
 </a>
+<p>To view the details of a specific user without loading the offenders list,
+use the <strong>Find user</strong> block <strong>(4)</strong>:</p>
+<ol class="arabic simple">
+<li><p>Select the search type: <code class="docutils literal notranslate"><span class="pre">userid</span></code>, <code class="docutils literal notranslate"><span class="pre">nick</span></code>, <code class="docutils literal notranslate"><span class="pre">login</span></code>, or <code class="docutils literal notranslate"><span class="pre">steamid</span></code>.</p></li>
+<li><p>Enter the value.</p></li>
+<li><p>Click the <strong>Eye</strong> icon or press <strong>Enter</strong>.</p></li>
+</ol>
+<p>For a <code class="docutils literal notranslate"><span class="pre">userid</span></code> search, the <a class="reference internal" href="#banhammer-view-user-data">user details modal window</a>
+opens directly for the entered id. For a <code class="docutils literal notranslate"><span class="pre">nick</span></code>, <code class="docutils literal notranslate"><span class="pre">login</span></code>, or <code class="docutils literal notranslate"><span class="pre">steamid</span></code> search,
+the modal window opens for the found user; if the user is not found, an error
+message is shown under the field.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The available search types depend on your permissions:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">userid</span></code> is always available. The value must be a number from 1 to
+9007199254740991.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">nick</span></code> requires the <code class="docutils literal notranslate"><span class="pre">can_read_user_info</span></code> permission.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">login</span></code> requires the <code class="docutils literal notranslate"><span class="pre">can_read_user_info</span></code> and <code class="docutils literal notranslate"><span class="pre">can_view_user_login</span></code>
+permissions.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">steamid</span></code> requires the <code class="docutils literal notranslate"><span class="pre">can_read_user_info</span></code> and <code class="docutils literal notranslate"><span class="pre">can_view_user_steamid</span></code>
+permissions.</p></li>
+</ul>
+</div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>By default, filters are empty and all bans are displayed for the entire period.</p>
@@ -1083,10 +1205,20 @@ button. The complaints will open in the same modal window.</p>
 <a class="reference internal image-reference" href="../../_images/user_man_banhammer_view_submitted_result.png"><img alt="View submitted complaints result" class="align-center" src="../../_images/user_man_banhammer_view_submitted_result.png" style="width: 55em;" />
 </a>
 <ul class="simple">
-<li><p><strong>(1)</strong> — complainer ID</p></li>
-<li><p><strong>(2)</strong> — available sections for user details</p></li>
-<li><p><strong>(3)</strong> — button to go to offender complaints</p></li>
-<li><p><strong>(4)</strong> — offender ID</p></li>
+<li><p><strong>(1)</strong> — <strong>Rename</strong> button. See <a class="reference internal" href="#load-bans">Load Bans</a>.</p></li>
+<li><p><strong>(2)</strong> — tabs with user details: <strong>Bans</strong>, <strong>Complaints (offender)</strong>,
+<strong>Complaints (submitted)</strong>, <strong>Appeals</strong>, and <strong>Notes</strong>.</p></li>
+<li><p><strong>(3)</strong> — checkbox to select a complaint for bulk rejection. After you select
+complaints, click <strong>Reject selected</strong> at the bottom of the table and confirm
+the action. Complaints that already have a penalty cannot be selected.
+Requires the <code class="docutils literal notranslate"><span class="pre">can_create_penalty</span></code> permission.</p></li>
+<li><p><strong>(4)</strong> — button to open the same complaint on the other side: from
+<strong>Complaints (offender)</strong> it opens the complaint in the complainer’s
+<strong>Complaints (submitted)</strong>, and vice versa.</p></li>
+<li><p><strong>(5)</strong> — ID of the user the complaint was filed against.</p></li>
+<li><p><strong>(6)</strong> — <strong>Roll up spoilers</strong> button. Collapses all expanded rows. Available
+if at least one row is expanded.</p></li>
+<li><p><strong>(7)</strong> — ID and nickname of the user whose details are displayed.</p></li>
 </ul>
 <div class="admonition seealso">
 <p class="admonition-title">See also</p>
@@ -1147,8 +1279,10 @@ When hovering over the chart <span class="cnum">7</span>, additional chart data 
 <h2>Action History<a class="headerlink" href="#action-history" title="Link to this heading"></a></h2>
 <p>The <strong>Action History</strong> section shows the history of service API calls made from
 the admin panel. Access requires the <code class="docutils literal notranslate"><span class="pre">can_read_service_api_history</span></code> permission.</p>
-<section id="id7">
-<h3>Load Data<a class="headerlink" href="#id7" title="Link to this heading"></a></h3>
+<a class="reference internal image-reference" href="../../_images/user_man_moderator_action_history.png"><img alt="Action history" class="align-center" src="../../_images/user_man_moderator_action_history.png" style="width: 60em;" />
+</a>
+<section id="id8">
+<h3>Load Data<a class="headerlink" href="#id8" title="Link to this heading"></a></h3>
 <p>To load the history:</p>
 <ol class="arabic simple">
 <li><p>Set the desired filters (see below).</p></li>
@@ -1170,6 +1304,11 @@ category.</p></li>
 </ul>
 <p>The results are shown in a table. The <strong>Action Params</strong> column renders the raw
 call payload as a collapsible JSON tree.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The visibility and ordering of columns follow the settings defined in
+<a class="reference internal" href="tables.html#table-settings"><span class="std std-ref">Table Settings</span></a>.</p>
+</div>
 </section>
 </section>
 </section>
@@ -1196,7 +1335,7 @@ call payload as a collapsible JSON tree.</p>
   <div class="footer-meta">
     <div class="footer-left">
       <span>© Copyright Gaijin Entertainment 2026.
-        <span class="lastupdated">Last updated on Oct 12, 2026.</span>
+        <span class="lastupdated">Last updated on Nov 12, 2026.</span>
       </span>
     </div>
     
@@ -1230,7 +1369,7 @@ call payload as a collapsible JSON tree.</p>
   <div class="footer-meta">
     <div class="footer-left">
       <span>© Copyright Gaijin Entertainment 2026.
-        <span class="lastupdated">Last updated on Oct 12, 2026.</span>
+        <span class="lastupdated">Last updated on Nov 12, 2026.</span>
       </span>
     </div>
     

@@ -75,6 +75,7 @@
 <li class="toctree-l1 current"><a class="reference internal" href="index.html">Dev Portal Interface</a><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="environments.html">Workspaces: Environments</a></li>
 <li class="toctree-l2"><a class="reference internal" href="services.html">Workspaces: Services</a></li>
+<li class="toctree-l2"><a class="reference internal" href="store.html">Store</a></li>
 <li class="toctree-l2"><a class="reference internal" href="workspace_configs.html">Workspace Configs</a></li>
 <li class="toctree-l2"><a class="reference internal" href="workspace_configs.html#navigate-to-an-include-from-a-config">Navigate to an Include from a Config</a></li>
 <li class="toctree-l2"><a class="reference internal" href="deploy.html">Deploy Configs</a></li>
@@ -84,15 +85,20 @@
 <li class="toctree-l2"><a class="reference internal" href="services_info.html">Services Info</a></li>
 <li class="toctree-l2"><a class="reference internal" href="token_management.html">Token Management</a></li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#">Services management</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#sending-an-action">Sending an action</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#matching">Matching</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#matchmaking-actions">Matchmaking actions</a><ul>
-<li class="toctree-l5"><a class="reference internal" href="#send-action">Send Action</a></li>
-<li class="toctree-l5"><a class="reference internal" href="#reset-action-data">Reset Action Data</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#matchmaking-actions">Matchmaking actions</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#leaderboard-actions">Leaderboard actions</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#archive-leaderboard">Archive Leaderboard</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#archive-modes">Archive modes</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#errors">Errors</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#settings">Settings</a></li>
 </ul>
 </li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="#leaderboard-actions">Leaderboard actions</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#contacts-actions">Contacts actions</a></li>
 </ul>
 </li>
@@ -101,6 +107,7 @@
 <li class="toctree-l2"><a class="reference internal" href="console.html">Console</a></li>
 <li class="toctree-l2"><a class="reference internal" href="tables.html">Tables</a></li>
 <li class="toctree-l2"><a class="reference internal" href="timerange.html">Time range</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ui_settings.html">UI Settings</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../../back/configs_format/index.html">Dev Portal Configs Reference</a></li>
@@ -147,6 +154,25 @@ manage services behavior.</p>
 <p class="admonition-title">Note</p>
 <p>Access to services management settings requires the appropriate permissions.</p>
 </div>
+<section id="sending-an-action">
+<h2>Sending an action<a class="headerlink" href="#sending-an-action" title="Link to this heading"></a></h2>
+<p>The matchmaking, leaderboard, and contacts actions blocks work the same way. To send an action:</p>
+<ol class="arabic simple">
+<li><p>Select the required action from the list.</p></li>
+<li><p>Enter the necessary input data in the text field.</p></li>
+<li><p>Click <strong>Send action</strong>.</p></li>
+</ol>
+<a class="reference internal image-reference" href="../../_images/services_actions_send_action.png"><img alt="Services actions send action" class="align-center" src="../../_images/services_actions_send_action.png" style="width: 60em;" />
+</a>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p>For more information about action controls and presets, see:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="user_management.html#execute-action"><span class="std std-ref">Execute Action</span></a></p></li>
+<li><p><a class="reference internal" href="user_management.html#action-presets"><span class="std std-ref">Action Presets</span></a></p></li>
+</ul>
+</div>
+</section>
 <section id="matching">
 <h2>Matching<a class="headerlink" href="#matching" title="Link to this heading"></a></h2>
 <p>The <strong>Matching</strong> section allows authorized users to view, configure, and manage matchmaking behavior.</p>
@@ -154,7 +180,7 @@ manage services behavior.</p>
 </a>
 <ul class="simple">
 <li><p><strong>(1)</strong> — switch to enable or disable maintenance mode for matchmaking.</p></li>
-<li><p><strong>(2)</strong> — button to open matchmaking actions.</p></li>
+<li><p><strong>(2)</strong> — block with matchmaking actions.</p></li>
 <li><p><strong>(3)</strong> — button to reload the current matchmaking data.</p></li>
 </ul>
 <p>When the cluster exposes the <code class="docutils literal notranslate"><span class="pre">mlogin</span></code> service’s <code class="docutils literal notranslate"><span class="pre">permissions</span></code> config and you hold the matching server’s
@@ -168,37 +194,121 @@ can log in; everyone else is refused with <code class="docutils literal notransl
 <p>The <strong>Matchmaking actions</strong> section displays a list of available actions for managing matchmaking.</p>
 <a class="reference internal image-reference" href="../../_images/matchmaking_actions.png"><img alt="Matchmaking actions" class="align-center" src="../../_images/matchmaking_actions.png" style="width: 60em;" />
 </a>
-<section id="send-action">
-<h4>Send Action<a class="headerlink" href="#send-action" title="Link to this heading"></a></h4>
-<ol class="arabic simple">
-<li><p>Select the required action from the list.</p></li>
-<li><p>Enter the necessary input data in the text field.</p></li>
-<li><p>Click <strong>Send action</strong>.</p></li>
-</ol>
-<a class="reference internal image-reference" href="../../_images/services_actions_send_action.png"><img alt="Services actions send action" class="align-center" src="../../_images/services_actions_send_action.png" style="width: 60em;" />
-</a>
-</section>
-<section id="reset-action-data">
-<h4>Reset Action Data<a class="headerlink" href="#reset-action-data" title="Link to this heading"></a></h4>
-<p>To clear all input fields and restore default values, click the <strong>Reset to default</strong> button.</p>
-<a class="reference internal image-reference" href="../../_images/services_actions_reset_to_default.png"><img alt="Services actions reset to default" class="align-center" src="../../_images/services_actions_reset_to_default.png" style="width: 60em;" />
-</a>
-</section>
+<p>To send an action, see <a class="reference internal" href="#sending-an-action">Sending an action</a>.</p>
 </section>
 </section>
 <section id="leaderboard-actions">
 <h2>Leaderboard actions<a class="headerlink" href="#leaderboard-actions" title="Link to this heading"></a></h2>
-<p>The <strong>Leaderboard actions</strong> section provides actions for managing leaderboards.</p>
+<p>The <strong>Leaderboard actions</strong> section contains actions for managing leaderboards of the selected environment. The section is available if the leaderboard service is enabled in the environment.</p>
 <a class="reference internal image-reference" href="../../_images/leaderboard_actions.png"><img alt="Leaderboard actions" class="align-center" src="../../_images/leaderboard_actions.png" style="width: 60em;" />
 </a>
-<p>To send an action or reset action data, see <a class="reference internal" href="#matchmaking-actions">Matchmaking actions</a>.</p>
+<p>To send an action, see <a class="reference internal" href="#sending-an-action">Sending an action</a>.</p>
+<p>Required permissions:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">can_view_services_info</span></code> and <code class="docutils literal notranslate"><span class="pre">can_view_leaderboard_service_api</span></code> — access to the menu item and the list of actions.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">can_call_leaderboard_service_api</span></code> — sending actions.</p></li>
+</ul>
+<section id="archive-leaderboard">
+<h3>Archive Leaderboard<a class="headerlink" href="#archive-leaderboard" title="Link to this heading"></a></h3>
+<p>Moves the leaderboard data of one table period (for example, a season) to an archive.</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;table&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;season&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;tableIndex&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;archiveMode&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;CLEAR&quot;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>All parameters are required.</p>
+<table border="1" class="docutils">
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Initial value in the form</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>table</code></td>
+<td>string</td>
+<td><code>"table"</code></td>
+<td>Name of a table with a leaderboard from the tables config.</td>
+</tr>
+<tr>
+<td><code>tableIndex</code></td>
+<td>int ≥ 1</td>
+<td><code>1</code></td>
+<td>Index of the table period (season number).</td>
+</tr>
+<tr>
+<td><code>archiveMode</code></td>
+<td><code>CLEAR</code> | <code>DROP</code></td>
+<td><code>CLEAR</code></td>
+<td>Archive mode.</td>
+</tr>
+</tbody>
+</table>
+<section id="archive-modes">
+<h4>Archive modes<a class="headerlink" href="#archive-modes" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">CLEAR</span></code></strong> — the period’s data is moved to the archive; the period’s leaderboard becomes empty and keeps filling up. Recommended for the current period.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">DROP</span></code></strong> — the period’s data is moved to the archive; the period is excluded from leaderboard calculation. Recommended for past periods. If stats keep arriving for the period, the result is the same as <code class="docutils literal notranslate"><span class="pre">CLEAR</span></code>.</p></li>
+</ul>
+<p>When a period’s database is deleted according to <code class="docutils literal notranslate"><span class="pre">tableStoredSize</span></code>, the archives in it are deleted too. After <code class="docutils literal notranslate"><span class="pre">DROP</span></code>, until the active collection is created again, the period is not included in the <code class="docutils literal notranslate"><span class="pre">tableStoredSize</span></code> cleanup. Data cannot be restored from the portal.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>The action applies to the environment selected in the portal.</p>
+</div>
+</section>
+<section id="errors">
+<h4>Errors<a class="headerlink" href="#errors" title="Link to this heading"></a></h4>
+<table border="1" class="docutils">
+<thead>
+<tr>
+<th>Error</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>INVALID_PARAMETERS</code></td>
+<td><code>tableIndex</code> is less than 1, or <code>archiveMode</code> is unknown.</td>
+</tr>
+<tr>
+<td><code>WRONG_TABLE</code></td>
+<td>The table is not in the leaderboard config.</td>
+</tr>
+<tr>
+<td><code>NO_LEADERBOARD_COLLECTION</code></td>
+<td>The active leaderboard collection of the specified period does not exist.</td>
+</tr>
+<tr>
+<td><code>WRONG_APPID</code></td>
+<td>The project has no leaderboard config.</td>
+</tr>
+<tr>
+<td><code>DB_ERROR</code></td>
+<td>Database error.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="settings">
+<h4>Settings<a class="headerlink" href="#settings" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">tableStoredSize</span></code> (2–20, default <code class="docutils literal notranslate"><span class="pre">2</span></code>) — number of stored table periods. Databases of older periods are deleted together with their archives.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">keepDeletedForDays</span></code> (7–90, default <code class="docutils literal notranslate"><span class="pre">7</span></code>) — number of days after which the data of a table removed from the config is deleted.</p></li>
+</ul>
+</section>
+</section>
 </section>
 <section id="contacts-actions">
 <h2>Contacts actions<a class="headerlink" href="#contacts-actions" title="Link to this heading"></a></h2>
 <p>The <strong>Contacts actions</strong> section provides actions for managing contacts.</p>
 <a class="reference internal image-reference" href="../../_images/contacts_actions.png"><img alt="Contacts actions" class="align-center" src="../../_images/contacts_actions.png" style="width: 60em;" />
 </a>
-<p>To send an action or reset action data, see <a class="reference internal" href="#matchmaking-actions">Matchmaking actions</a>.</p>
+<p>To send an action, see <a class="reference internal" href="#sending-an-action">Sending an action</a>.</p>
 </section>
 </section>
 
@@ -224,7 +334,7 @@ can log in; everyone else is refused with <code class="docutils literal notransl
   <div class="footer-meta">
     <div class="footer-left">
       <span>© Copyright Gaijin Entertainment 2026.
-        <span class="lastupdated">Last updated on Oct 12, 2026.</span>
+        <span class="lastupdated">Last updated on Nov 12, 2026.</span>
       </span>
     </div>
     
@@ -258,7 +368,7 @@ can log in; everyone else is refused with <code class="docutils literal notransl
   <div class="footer-meta">
     <div class="footer-left">
       <span>© Copyright Gaijin Entertainment 2026.
-        <span class="lastupdated">Last updated on Oct 12, 2026.</span>
+        <span class="lastupdated">Last updated on Nov 12, 2026.</span>
       </span>
     </div>
     

@@ -1,0 +1,292 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Store</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=55b73dce" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/tooltipster.custom.css" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/tooltipster.bundle.min.css" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/tooltipster-sideTip-shadow.min.css" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/tooltipster-sideTip-punk.min.css" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/tooltipster-sideTip-noir.min.css" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/tooltipster-sideTip-light.min.css" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/tooltipster-sideTip-borderless.min.css" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/micromodal.css" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/sphinx_rtd_theme.css?v=3234e928" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=d2ff5d79" />
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/js/hoverxref.js"></script>
+      <script src="../../_static/js/tooltipster.bundle.min.js"></script>
+      <script src="../../_static/js/micromodal.min.js"></script>
+      <script src="../../_static/js/versionwarning.js?v=d4224a34"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=f281be69"></script>
+      <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+      <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Workspace Configs" href="workspace_configs.html" />
+    <link rel="prev" title="Workspaces: Services" href="services.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            Dev Portal Documentation
+              <img src="../../_static/logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Home</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference external" href="https://gaijinentertainment.github.io/gaijin-application-platform/">GAP Documentation</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Contents</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../getting-started/index.html">Getting Started</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Dev Portal Interface</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="environments.html">Workspaces: Environments</a></li>
+<li class="toctree-l2"><a class="reference internal" href="services.html">Workspaces: Services</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Store</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#open-store">Open Store</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#store-items">Store Items</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#namespaces">Namespaces</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#edit-store-item">Edit Store Item</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="workspace_configs.html">Workspace Configs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="workspace_configs.html#navigate-to-an-include-from-a-config">Navigate to an Include from a Config</a></li>
+<li class="toctree-l2"><a class="reference internal" href="deploy.html">Deploy Configs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_management.html">User Management</a></li>
+<li class="toctree-l2"><a class="reference internal" href="logs.html">Logs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="leaderboard.html">Leaderboard</a></li>
+<li class="toctree-l2"><a class="reference internal" href="services_info.html">Services Info</a></li>
+<li class="toctree-l2"><a class="reference internal" href="token_management.html">Token Management</a></li>
+<li class="toctree-l2"><a class="reference internal" href="services_management.html">Services management</a></li>
+<li class="toctree-l2"><a class="reference internal" href="code_editor.html">Code Editor</a></li>
+<li class="toctree-l2"><a class="reference internal" href="compare.html">Compare</a></li>
+<li class="toctree-l2"><a class="reference internal" href="console.html">Console</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tables.html">Tables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="timerange.html">Time range</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ui_settings.html">UI Settings</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../back/configs_format/index.html">Dev Portal Configs Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../changelog.html">Changelog</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Dev Portal Documentation</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Dev Portal Interface</a></li>
+      <li class="breadcrumb-item active">Store</li>
+  
+      <li class="wy-breadcrumbs-aside">
+      </li>
+
+  
+
+
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="store">
+<h1>Store<a class="headerlink" href="#store" title="Link to this heading"></a></h1>
+<p>The <strong>Store</strong> section allows you to view, add, and edit store items of the
+current project.</p>
+<section id="open-store">
+<h2>Open Store<a class="headerlink" href="#open-store" title="Link to this heading"></a></h2>
+<p>To open the store, select the <strong>Store</strong> menu item in the navigation panel.</p>
+<a class="reference internal image-reference" href="../../_images/store_menu.png"><img alt="Store menu" class="align-center" src="../../_images/store_menu.png" style="width: 15em;" />
+</a>
+<p>The menu item is displayed only if the store service is enabled for the
+project. It can be hidden in <a class="reference internal" href="ui_settings.html"><span class="std std-doc">UI Settings</span></a> (<strong>Store Config</strong>).</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>To view store items, the <code class="docutils literal notranslate"><span class="pre">can_view_store_items</span></code> permission is required. To add,
+edit, or upload store items, the <code class="docutils literal notranslate"><span class="pre">can_change_store_items</span></code> permission is
+required.</p>
+</div>
+</section>
+<section id="store-items">
+<h2>Store Items<a class="headerlink" href="#store-items" title="Link to this heading"></a></h2>
+<p>The page displays the list of store items as a table.</p>
+<a class="reference internal image-reference" href="../../_images/store_page.png"><img alt="Store page" class="align-center" src="../../_images/store_page.png" style="width: 60em;" />
+</a>
+<ol class="arabic simple">
+<li><p><strong>Add</strong> – Add a new store item. The item is added to the top of the table
+and expanded in the editor. If a namespace is selected, the item is created
+in this namespace. The item is created in the store only after it is saved.</p></li>
+<li><p><strong>Upload config from file</strong> – Upload store items from a local file system.
+Review the differences in the <strong>Upload difference</strong> modal and click
+<strong>Upload</strong> to apply them. Items without a GUID are created in the store.
+Store items cannot be deleted.</p></li>
+<li><p><strong>Download config</strong> – Download store items to the <code class="docutils literal notranslate"><span class="pre">store-items.json</span></code> file.
+Choose whether to group items by namespace in the modal window.</p></li>
+<li><p><strong>Expand row</strong> – Expand the store item row to view the item details or edit
+it in the <a class="reference internal" href="code_editor.html"><span class="std std-doc">Code Editor</span></a>.</p></li>
+</ol>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Store items are shared by all environments of the project and are applied to
+the store right after saving, without deploying a tag. Saving an item changes
+the store of every environment of the project at once.</p>
+</div>
+<p>The following columns are available:</p>
+<ul class="simple">
+<li><p><strong>Created</strong> — date and time when the item was created.</p></li>
+<li><p><strong>Name</strong> — item name.</p></li>
+<li><p><strong>GUID</strong> — item GUID.</p></li>
+<li><p><strong>Steam ID</strong> — item Steam ID.</p></li>
+<li><p><strong>Namespace</strong> — namespace the item belongs to.</p></li>
+</ul>
+<p>By default, items are sorted by creation date. New unsaved items are always
+displayed at the top of the table.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The visibility and order of table columns follow the settings defined in
+<a class="reference internal" href="tables.html#table-settings"><span class="std std-ref">Table Settings</span></a>.</p>
+</div>
+</section>
+<section id="namespaces">
+<h2>Namespaces<a class="headerlink" href="#namespaces" title="Link to this heading"></a></h2>
+<p>Store items are grouped by <strong>namespaces</strong>. To display only items that belong
+to a specific namespace, select it in the <strong>Current namespace:</strong> dropdown. To
+display all items, select <strong>All namespaces</strong>.</p>
+<a class="reference internal image-reference" href="../../_images/store_namespaces.png"><img alt="Store namespaces" class="align-center" src="../../_images/store_namespaces.png" style="width: 60em;" />
+</a>
+</section>
+<section id="edit-store-item">
+<h2>Edit Store Item<a class="headerlink" href="#edit-store-item" title="Link to this heading"></a></h2>
+<p>The store item editing described below uses an expanded store item row as an
+example.</p>
+<a class="reference internal image-reference" href="../../_images/store_edit_item.png"><img alt="Edit store item" class="align-center" src="../../_images/store_edit_item.png" style="width: 60em;" />
+</a>
+<ol class="arabic simple">
+<li><p><a class="reference internal" href="code_editor.html"><span class="std std-doc">Code Editor</span></a> - edit the store item here. The item is
+validated against the store item schema while you type.</p></li>
+<li><p>Save changes in the store item.</p></li>
+</ol>
+<a class="reference internal image-reference" href="../../_images/store_edit_item_error.png"><img alt="Store item with error" class="align-center" src="../../_images/store_edit_item_error.png" style="width: 60em;" />
+</a>
+<ol class="arabic simple" start="3">
+<li><p>If a store item cannot be saved (there are no changes, the item contains
+errors, or the validation schema is not loaded), hover over the disabled
+<strong>Save</strong> button to see the reason.</p></li>
+</ol>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>If the validation schema is not loaded, the editor is read-only.</p>
+</div>
+<p>The editor supports syntax highlighting, code completion, error markers, and
+change markers.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+  <div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+    
+      <a href="services.html" class="btn btn-neutral float-left" title="Workspaces: Services" accesskey="p" rel="prev">
+        <span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous
+      </a>
+    
+    
+      <a href="workspace_configs.html" class="btn btn-neutral float-right" title="Workspace Configs" accesskey="n" rel="next">
+        Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span>
+      </a>
+    
+  </div>
+
+  <hr>
+
+  <div class="footer-meta">
+    <div class="footer-left">
+      <span>© Copyright Gaijin Entertainment 2026.
+        <span class="lastupdated">Last updated on Nov 12, 2026.</span>
+      </span>
+    </div>
+    
+  </div>
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+<footer>
+  <div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+    
+      <a href="services.html" class="btn btn-neutral float-left" title="Workspaces: Services" accesskey="p" rel="prev">
+        <span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous
+      </a>
+    
+    
+      <a href="workspace_configs.html" class="btn btn-neutral float-right" title="Workspace Configs" accesskey="n" rel="next">
+        Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span>
+      </a>
+    
+  </div>
+
+  <hr>
+
+  <div class="footer-meta">
+    <div class="footer-left">
+      <span>© Copyright Gaijin Entertainment 2026.
+        <span class="lastupdated">Last updated on Nov 12, 2026.</span>
+      </span>
+    </div>
+    
+  </div>
+</footer>
+
+</body>
+</html>

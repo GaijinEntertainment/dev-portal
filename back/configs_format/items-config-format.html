@@ -90,6 +90,7 @@
 <li class="toctree-l5"><a class="reference internal" href="#purchases">Purchases</a></li>
 <li class="toctree-l5"><a class="reference internal" href="#market">Market</a></li>
 <li class="toctree-l5"><a class="reference internal" href="#visuals">Visuals</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#steam">Steam</a></li>
 </ul>
 </li>
 </ul>
@@ -245,7 +246,7 @@ calculations when loading configs. Defaults to <code class="docutils literal not
 <dt><span id="hidden"><code class="docutils literal notranslate"><span class="pre">hidden</span></code></span> bool <span class="bdg bdg-s bdg-grey">optional</span> <a id="hidden" href="#hidden" class="headerlink" title="Link to this parameter"></a></dt><dd><p>If <code class="docutils literal notranslate"><span class="pre">true</span></code>, the item description is not sent to the client. Use this to hide
 unused or unfinished items. Defaults to <code class="docutils literal notranslate"><span class="pre">false</span></code>.</p>
 </dd>
-<dt><span id="item-quality"><code class="docutils literal notranslate"><span class="pre">item_quality</span></code></span> positive int <span class="bdg bdg-s bdg-grey">optional</span> <a id="item_quality" href="#item_quality" class="headerlink" title="Link to this parameter"></a></dt><dd><p>Quality level of the item.</p>
+<dt><span id="item-quality"><code class="docutils literal notranslate"><span class="pre">item_quality</span></code></span> positive int <span class="bdg bdg-s bdg-grey">optional</span> <a id="item_quality" href="#item_quality" class="headerlink" title="Link to this parameter"></a></dt><dd><p>Quality level of the item. Defaults to <code class="docutils literal notranslate"><span class="pre">0</span></code>, which means no quality level.</p>
 </dd>
 <dt><span id="lifetime"><code class="docutils literal notranslate"><span class="pre">lifetime</span></code></span> string <span class="bdg bdg-s bdg-grey">optional</span> <a id="lifetime" href="#lifetime" class="headerlink" title="Link to this parameter"></a></dt><dd><p>Duration of the item’s lifespan after acquisition. Specified as a number
 followed by a unit suffix: <code class="docutils literal notranslate"><span class="pre">s</span></code> (seconds), <code class="docutils literal notranslate"><span class="pre">m</span></code> (minutes), <code class="docutils literal notranslate"><span class="pre">h</span></code> (hours),
@@ -293,9 +294,9 @@ characters. See <a class="reference internal" href="#required-items-format">Requ
 <dt><span id="store-hidden"><code class="docutils literal notranslate"><span class="pre">store_hidden</span></code></span> bool <span class="bdg bdg-s bdg-grey">optional</span> <a id="store_hidden" href="#store_hidden" class="headerlink" title="Link to this parameter"></a></dt><dd><p>If <code class="docutils literal notranslate"><span class="pre">true</span></code>, the item is not displayed in the in-game store
 (GetItemPrices / ClnPurchaseItem API). Defaults to <code class="docutils literal notranslate"><span class="pre">false</span></code>.</p>
 </dd>
-<dt><span id="store-tags"><code class="docutils literal notranslate"><span class="pre">store_tags</span></code></span> object <span class="bdg bdg-s bdg-grey">optional</span> <a id="store_tags" href="#store_tags" class="headerlink" title="Link to this parameter"></a></dt><dd><p>Key-value tags for the store. Keys and values may contain letters, numbers,
-underscores, and hyphens. Keys must be unique.</p>
-<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="nt">&quot;store_tags&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;category&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;weapon&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;rarity&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;rare&quot;</span><span class="w"> </span><span class="p">}</span>
+<dt><span id="store-tags"><code class="docutils literal notranslate"><span class="pre">store_tags</span></code></span> array of strings <span class="bdg bdg-s bdg-grey">optional</span> <a id="store_tags" href="#store_tags" class="headerlink" title="Link to this parameter"></a></dt><dd><p>Tags for the store. Each tag may contain letters, numbers, underscores, and
+hyphens. On deploy, the tags are joined with <code class="docutils literal notranslate"><span class="pre">;</span></code>.</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="nt">&quot;store_tags&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;weapon&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;rare&quot;</span><span class="p">]</span>
 </pre></div>
 </div>
 </dd>
@@ -315,7 +316,8 @@ apply to items obtained through other means.</p>
 the issuance of this item. Multiple items can share the same GUID – all of
 them will be issued. Consider setting a reasonable
 <a class="reference internal" href="#tradable-delay-sec"><code class="docutils literal notranslate"><span class="pre">tradable_delay_sec</span></code></a> to prevent fraudulent resale of
-purchased items.</p>
+purchased items. Defaults to an empty string: the item is not issued by a
+purchase.</p>
 </dd>
 </dl>
 </section>
@@ -359,16 +361,54 @@ underscores, and hyphens. Keys must be unique.</p>
 <h4>Visuals<a class="headerlink" href="#visuals" title="Link to this heading"></a></h4>
 <dl class="simple myst">
 <dt><span id="background-color"><code class="docutils literal notranslate"><span class="pre">background_color</span></code></span> string <span class="bdg bdg-s bdg-grey">optional</span> <a id="background_color" href="#background_color" class="headerlink" title="Link to this parameter"></a></dt><dd><p>Background color of the item icon in the inventory and on the market.
-6-character hex format without <code class="docutils literal notranslate"><span class="pre">#</span></code>: <code class="docutils literal notranslate"><span class="pre">RRGGBB</span></code>. Example: <code class="docutils literal notranslate"><span class="pre">ff0000</span></code>.</p>
+6-character hex format without <code class="docutils literal notranslate"><span class="pre">#</span></code>: <code class="docutils literal notranslate"><span class="pre">RRGGBB</span></code>. Example: <code class="docutils literal notranslate"><span class="pre">ff0000</span></code>. Defaults
+to an empty string: no background color.</p>
 </dd>
 <dt><span id="name-color"><code class="docutils literal notranslate"><span class="pre">name_color</span></code></span> string <span class="bdg bdg-s bdg-grey">optional</span> <a id="name_color" href="#name_color" class="headerlink" title="Link to this parameter"></a></dt><dd><p>Name color of the item icon in the inventory and on the market.
-6-character hex format without <code class="docutils literal notranslate"><span class="pre">#</span></code>: <code class="docutils literal notranslate"><span class="pre">RRGGBB</span></code>. Example: <code class="docutils literal notranslate"><span class="pre">ffffff</span></code>.</p>
+6-character hex format without <code class="docutils literal notranslate"><span class="pre">#</span></code>: <code class="docutils literal notranslate"><span class="pre">RRGGBB</span></code>. Example: <code class="docutils literal notranslate"><span class="pre">ffffff</span></code>. Defaults
+to an empty string: no name color.</p>
 </dd>
 <dt><span id="icon-url"><code class="docutils literal notranslate"><span class="pre">icon_url</span></code></span> string (URL) <span class="bdg bdg-s bdg-grey">optional</span> <a id="icon_url" href="#icon_url" class="headerlink" title="Link to this parameter"></a></dt><dd><p>Image used in the inventory and on the market.</p>
 </dd>
 <dt><span id="icon-url-large"><code class="docutils literal notranslate"><span class="pre">icon_url_large</span></code></span> string (URL) <span class="bdg bdg-s bdg-grey">optional</span> <a id="icon_url_large" href="#icon_url_large" class="headerlink" title="Link to this parameter"></a></dt><dd><p>Higher-resolution image, typically at least 800×600 pixels. Intended for web
 use and large-image dialogs. If set to an empty string,
 <a class="reference internal" href="#icon-url"><code class="docutils literal notranslate"><span class="pre">icon_url</span></code></a> is used as a fallback.</p>
+</dd>
+</dl>
+</section>
+<hr class="docutils" />
+<section id="steam">
+<h4>Steam<a class="headerlink" href="#steam" title="Link to this heading"></a></h4>
+<dl class="simple myst">
+<dt><span id="steam-itemdefid"><code class="docutils literal notranslate"><span class="pre">steam_itemdefid</span></code></span> positive int <span class="bdg bdg-s bdg-grey">optional</span> <a id="steam_itemdefid" href="#steam_itemdefid" class="headerlink" title="Link to this parameter"></a></dt><dd><p>Item definition id in Steam Inventory linked to this item. Works only for
+items with <a class="reference internal" href="#type"><code class="docutils literal notranslate"><span class="pre">type</span></code></a> <code class="docutils literal notranslate"><span class="pre">item</span></code>; ignored for other types. Defaults to <code class="docutils literal notranslate"><span class="pre">0</span></code>:
+the item is not linked to Steam.</p>
+<p>Linked items are synchronized with the player’s Steam Inventory for players
+with a Steam account. See <a class="reference internal" href="#steam-is-source"><code class="docutils literal notranslate"><span class="pre">steam_is_source</span></code></a> for the
+synchronization direction. The value is also returned to the game client
+with the item definition.</p>
+<p>Each <code class="docutils literal notranslate"><span class="pre">steam_itemdefid</span></code> can be linked to only one <code class="docutils literal notranslate"><span class="pre">itemdefid</span></code>; a duplicate
+fails the config upload with <code class="docutils literal notranslate"><span class="pre">duplicated</span> <span class="pre">steam</span> <span class="pre">itemdefid</span></code>.</p>
+</dd>
+<dt><span id="steam-is-source"><code class="docutils literal notranslate"><span class="pre">steam_is_source</span></code></span> bool <span class="bdg bdg-s bdg-grey">optional</span> <a id="steam_is_source" href="#steam_is_source" class="headerlink" title="Link to this parameter"></a></dt><dd><p>Defines which side is the source of truth for an item linked to Steam
+Inventory. Defaults to <code class="docutils literal notranslate"><span class="pre">false</span></code>. Takes effect only when
+<a class="reference internal" href="#steam-itemdefid"><code class="docutils literal notranslate"><span class="pre">steam_itemdefid</span></code></a> is set and <a class="reference internal" href="#type"><code class="docutils literal notranslate"><span class="pre">type</span></code></a> is <code class="docutils literal notranslate"><span class="pre">item</span></code>;
+otherwise the flag is ignored.</p>
+<p><code class="docutils literal notranslate"><span class="pre">false</span></code> – the inventory is the source, Steam mirrors it:</p>
+<ul class="simple">
+<li><p>When a player receives the item, a copy is created in Steam.</p></li>
+<li><p>On sync, inventory items without a Steam pair are created in Steam again,
+and Steam items without an inventory pair are consumed in Steam.</p></li>
+</ul>
+<p><code class="docutils literal notranslate"><span class="pre">true</span></code> – Steam is the source. The player gets the item from Steam (drop,
+Steam Market, trade):</p>
+<ul class="simple">
+<li><p>When a player receives the item, no copy is created in Steam.</p></li>
+<li><p>On sync, a Steam item without an inventory pair is created in the
+inventory with <code class="docutils literal notranslate"><span class="pre">origin</span> <span class="pre">=</span> <span class="pre">steam</span></code> and a link to the Steam item id.</p></li>
+<li><p>When the inventory quantity of such an item drops to 0, the item is
+consumed in Steam on sync.</p></li>
+</ul>
 </dd>
 </dl>
 </section>
@@ -572,8 +612,12 @@ Spaces are allowed anywhere except within an <a class="reference internal" href=
 <p>The <a class="reference internal" href="#price"><code class="docutils literal notranslate"><span class="pre">price</span></code></a> field is an array of price elements. Each element defines
 either a base price or a time-limited price.</p>
 <div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="nt">&quot;price&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">  </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;USD&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">100</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;EUR&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">80</span><span class="w"> </span><span class="p">},</span>
-<span class="w">  </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;start&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;2013-06-06T08:00:00Z&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;end&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;2013-06-09T08:00:00Z&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;USD&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">50</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;EUR&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">40</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;prices&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="w"> </span><span class="nt">&quot;currency&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;USD&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;amount&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">100</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;currency&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;EUR&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;amount&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">80</span><span class="w"> </span><span class="p">}]</span><span class="w"> </span><span class="p">},</span>
+<span class="w">  </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">&quot;start&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;2013-06-06T08:00:00Z&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;end&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;2013-06-09T08:00:00Z&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;prices&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="w"> </span><span class="nt">&quot;currency&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;USD&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;amount&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">50</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;currency&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;EUR&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;amount&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">40</span><span class="w"> </span><span class="p">}]</span>
+<span class="w">  </span><span class="p">}</span>
 <span class="p">]</span>
 </pre></div>
 </div>
@@ -594,21 +638,28 @@ either a base price or a time-limited price.</p>
 <td><p>string (ISO 8601 UTC)</p></td>
 <td><p>End of the discounted period.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">&lt;CURRENCY&gt;</span></code></p></td>
-<td><p>non-negative int</p></td>
-<td><p>Price in the given currency. Currency code must match the configured currencies.</p>
-<p>Value is in the smallest unit (e.g. cents for USD): <code class="docutils literal notranslate"><span class="pre">100</span></code> = $1.00.</p>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">prices</span></code></p></td>
+<td><p>array of objects, at least one</p></td>
+<td><p>Required. Amounts per currency, each currency at most once. Each object contains:</p>
+<p><code class="docutils literal notranslate"><span class="pre">currency</span></code> - currency code, letters with an optional trailing <code class="docutils literal notranslate"><span class="pre">*</span></code>, must match the configured currencies.</p>
+<p><code class="docutils literal notranslate"><span class="pre">amount</span></code> - non-negative int, in the smallest unit (e.g. cents for USD): <code class="docutils literal notranslate"><span class="pre">100</span></code> = $1.00.</p>
 </td>
 </tr>
 </tbody>
 </table>
-<p>The first element without <code class="docutils literal notranslate"><span class="pre">start</span></code>/<code class="docutils literal notranslate"><span class="pre">end</span></code> defines the base price. Subsequent
-elements with <code class="docutils literal notranslate"><span class="pre">start</span></code>/<code class="docutils literal notranslate"><span class="pre">end</span></code> define time-limited prices.</p>
+<p>The first element is expected to be the base price without <code class="docutils literal notranslate"><span class="pre">start</span></code>/<code class="docutils literal notranslate"><span class="pre">end</span></code>, and
+every subsequent element a time-limited price with both <code class="docutils literal notranslate"><span class="pre">start</span></code> and <code class="docutils literal notranslate"><span class="pre">end</span></code>.
+<code class="docutils literal notranslate"><span class="pre">start</span></code> and <code class="docutils literal notranslate"><span class="pre">end</span></code> must be set together; an element with only one of them fails
+validation.</p>
+<p>On deploy, the price is converted to the inventory string format
+<code class="docutils literal notranslate"><span class="pre">1;&lt;base</span> <span class="pre">price&gt;;&lt;start&gt;-&lt;end&gt;&lt;time-limited</span> <span class="pre">price&gt;...</span></code>, where each price is
+a comma-separated list of <code class="docutils literal notranslate"><span class="pre">&lt;CURRENCY&gt;&lt;amount&gt;</span></code> and dates are written as
+<code class="docutils literal notranslate"><span class="pre">YYYYMMDDTHHMMSSZ</span></code>. An item without a price is deployed with an empty string.</p>
 <p><strong>Examples:</strong></p>
-<p><code class="docutils literal notranslate"><span class="pre">[{&quot;USD&quot;:</span> <span class="pre">100}]</span></code> – $1.00.</p>
-<p><code class="docutils literal notranslate"><span class="pre">[{&quot;USD&quot;:</span> <span class="pre">100,</span> <span class="pre">&quot;EUR&quot;:</span> <span class="pre">80},</span> <span class="pre">{&quot;start&quot;:</span> <span class="pre">&quot;2013-06-06T08:00:00Z&quot;,</span> <span class="pre">&quot;end&quot;:</span> <span class="pre">&quot;2013-06-09T08:00:00Z&quot;,</span> <span class="pre">&quot;USD&quot;:</span> <span class="pre">50,</span> <span class="pre">&quot;EUR&quot;:</span> <span class="pre">40}]</span></code>
-– $1.00 or €0.80, reduced to $0.50 or €0.40 from
-2013-06-06 to 2013-06-09.</p>
+<p><code class="docutils literal notranslate"><span class="pre">[{&quot;prices&quot;:</span> <span class="pre">[{&quot;currency&quot;:</span> <span class="pre">&quot;USD&quot;,</span> <span class="pre">&quot;amount&quot;:</span> <span class="pre">100}]}]</span></code> - $1.00, deployed as <code class="docutils literal notranslate"><span class="pre">1;USD100</span></code>.</p>
+<p>The example at the start of this section - $1.00 or €0.80, reduced
+to $0.50 or €0.40 from 2013-06-06 to 2013-06-09, deployed as
+<code class="docutils literal notranslate"><span class="pre">1;USD100,EUR80;20130606T080000Z-20130609T080000ZUSD50,EUR40</span></code>.</p>
 </section>
 </section>
 
@@ -634,7 +685,7 @@ elements with <code class="docutils literal notranslate"><span class="pre">start
   <div class="footer-meta">
     <div class="footer-left">
       <span>© Copyright Gaijin Entertainment 2026.
-        <span class="lastupdated">Last updated on Oct 12, 2026.</span>
+        <span class="lastupdated">Last updated on Nov 12, 2026.</span>
       </span>
     </div>
     
@@ -668,7 +719,7 @@ elements with <code class="docutils literal notranslate"><span class="pre">start
   <div class="footer-meta">
     <div class="footer-left">
       <span>© Copyright Gaijin Entertainment 2026.
-        <span class="lastupdated">Last updated on Oct 12, 2026.</span>
+        <span class="lastupdated">Last updated on Nov 12, 2026.</span>
       </span>
     </div>
     

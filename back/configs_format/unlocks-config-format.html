@@ -321,7 +321,9 @@ the stage’s <a class="reference internal" href="#progress"><code class="docuti
 </ul>
 </dd>
 <dt><span id="itemrewards"><code class="docutils literal notranslate"><span class="pre">itemRewards</span></code></span> object <span class="bdg bdg-s bdg-grey">optional</span> <a id="itemRewards" href="#itemRewards" class="headerlink" title="Link to this parameter"></a></dt><dd><p>Items to grant as a reward when this stage opens. Specified as a mapping of
-item identifiers to quantities.</p>
+item identifiers to quantities. Each identifier must be the <code class="docutils literal notranslate"><span class="pre">itemdefid</span></code> of an
+enabled item in the items config; an enabled unlock that rewards a missing or
+disabled item fails validation.</p>
 <div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="nt">&quot;itemRewards&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;1001&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;1002&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="p">}</span>
 </pre></div>
 </div>
@@ -759,7 +761,7 @@ example an image path to display for the unlock:</p>
   <div class="footer-meta">
     <div class="footer-left">
       <span>© Copyright Gaijin Entertainment 2026.
-        <span class="lastupdated">Last updated on Nov 12, 2026.</span>
+        <span class="lastupdated">Last updated on Nov 26, 2026.</span>
       </span>
     </div>
     
@@ -793,7 +795,7 @@ example an image path to display for the unlock:</p>
   <div class="footer-meta">
     <div class="footer-left">
       <span>© Copyright Gaijin Entertainment 2026.
-        <span class="lastupdated">Last updated on Nov 12, 2026.</span>
+        <span class="lastupdated">Last updated on Nov 26, 2026.</span>
       </span>
     </div>
     

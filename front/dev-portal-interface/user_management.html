@@ -85,7 +85,6 @@
 <li class="toctree-l4"><a class="reference internal" href="#user-data">User Data</a><ul>
 <li class="toctree-l5"><a class="reference internal" href="#search-within-user-data">Search Within User Data</a></li>
 <li class="toctree-l5"><a class="reference internal" href="#reload-user-data">Reload User Data</a></li>
-<li class="toctree-l5"><a class="reference internal" href="#copy-parameters-and-values">Copy Parameters and Values</a></li>
 <li class="toctree-l5"><a class="reference internal" href="#view-data-size">View Data Size</a></li>
 <li class="toctree-l5"><a class="reference internal" href="#edit-service-data">Edit Service Data</a><ul>
 <li class="toctree-l6"><a class="reference internal" href="#edit-parameters">Edit Parameters</a></li>
@@ -113,9 +112,7 @@
 </li>
 <li class="toctree-l4"><a class="reference internal" href="#users-history">User’s History</a><ul>
 <li class="toctree-l5"><a class="reference internal" href="#load-history">Load History</a></li>
-<li class="toctree-l5"><a class="reference internal" href="#expand-history">Expand History</a></li>
-<li class="toctree-l5"><a class="reference internal" href="#load-details">Load Details</a></li>
-<li class="toctree-l5"><a class="reference internal" href="#copy-parameter-values">Copy Parameter Values</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#expand-history">Expand History</a><ul>
 <li class="toctree-l6"><a class="reference internal" href="#add-parameters-as-table-columns">Add Parameters as Table Columns</a></li>
 </ul>
 </li>
@@ -286,7 +283,7 @@ service-specific configurations.</p>
 profile</strong> to get the user information:</p>
 <a class="reference internal image-reference" href="../../_images/user_man_single_search.png"><img alt="Search for a user" class="align-center" src="../../_images/user_man_single_search.png" style="width: 30em;" />
 </a>
-<div class="tip admonition">
+<div class="tip admonition" id="single-user-switching-between-users">
 <p class="admonition-title">Switching Between Users</p>
 <a class="reference internal image-reference" href="../../_images/user_man_single_history_clear.png"><img alt="Switching between users" class="align-right" src="../../_images/user_man_single_history_clear.png" style="width: 30em;" />
 </a>
@@ -339,15 +336,14 @@ following services:</p>
 <li><p>currency</p></li>
 </ul>
 <p>Data is presented in a structured tree-view format, allowing administrators to
-inspect nested keys and values:</p>
+inspect nested keys and values. To switch between the tree and a read-only
+code view, use the <strong>Show as code</strong> / <strong>Show as tree</strong> button in the toolbar:</p>
 <a class="reference internal image-reference" href="../../_images/user_man_single_tree_data.png"><img alt="Tree-view format" class="align-center" src="../../_images/user_man_single_tree_data.png" style="width: 60em;" />
 </a>
 <section id="search-within-user-data">
 <h4>Search Within User Data<a class="headerlink" href="#search-within-user-data" title="Link to this heading"></a></h4>
 <p>To search for parameters or values, enter your query into the search field above
-the tree. The first button in the toolbar (<strong>Show as code</strong> /
-<strong>Show as tree</strong>) switches the data between the tree and a read-only code view;
-in the code view, the search field is hidden, so use the editor search
+the tree. In the code view, the search field is hidden, so use the editor search
 (<strong>Ctrl+F</strong>) instead:</p>
 <a class="reference internal image-reference" href="../../_images/user_man_single_search_in_tree.png"><img alt="Search user parameters" class="align-center" src="../../_images/user_man_single_search_in_tree.png" style="width: 60em;" />
 </a>
@@ -361,20 +357,15 @@ in the code view, the search field is hidden, so use the editor search
 <p>To manually reload the user data, click the <strong>Reload</strong> icon:</p>
 <a class="reference internal image-reference" href="../../_images/user_man_single_reload_user_data.png"><img alt="Reload user data manually" class="align-center" src="../../_images/user_man_single_reload_user_data.png" style="width: 40em;" />
 </a>
-<p>User data is automatically refreshed after performing actions that modify the
-user. To disable automatic reload, click the <strong>Auto-Reload</strong> icon:</p>
-<a class="reference internal image-reference" href="../../_images/user_man_single_autoreload.png"><img alt="Disable automatically reload data" class="align-center" src="../../_images/user_man_single_autoreload.png" style="width: 40em;" />
-</a>
-</section>
-<section id="copy-parameters-and-values">
-<h4>Copy Parameters and Values<a class="headerlink" href="#copy-parameters-and-values" title="Link to this heading"></a></h4>
-<p>You can copy parameter names and values directly from the tree view.</p>
-<p>To copy a <strong>parameter name</strong>, click the <strong>Copy</strong> icon next to the name:</p>
-<a class="reference internal image-reference" href="../../_images/user_man_single_copy_name.png"><img alt="Copy parameter name" class="align-center" src="../../_images/user_man_single_copy_name.png" style="width: 40em;" />
-</a>
-<p>To copy a <strong>parameter value</strong>, click the <strong>Copy</strong> icon next to the value:</p>
-<a class="reference internal image-reference" href="../../_images/user_man_single_copy_value.png"><img alt="Copy parameter value" class="align-center" src="../../_images/user_man_single_copy_value.png" style="width: 40em;" />
-</a>
+<ul class="simple">
+<li><p><strong>(1)</strong> — <strong>Reload</strong> button. Reloads the user data manually.</p></li>
+<li><p><strong>(2)</strong> — <strong>Auto-Reload</strong> button. Turns automatic reload on or off.</p></li>
+<li><p><strong>(3)</strong> — <strong>Show as code</strong> / <strong>Show as tree</strong> button. Switches the data
+between the tree and a read-only code view. See <a class="reference internal" href="#user-data">User Data</a>.</p></li>
+<li><p><strong>(4)</strong> — <strong>Copy</strong> button. Copies the data to the clipboard.</p></li>
+<li><p><strong>(5)</strong> — <strong>Size</strong> button. Shows the size of the data. See
+<a class="reference internal" href="#view-data-size">View Data Size</a>.</p></li>
+</ul>
 </section>
 <section id="view-data-size">
 <h4>View Data Size<a class="headerlink" href="#view-data-size" title="Link to this heading"></a></h4>
@@ -626,26 +617,19 @@ details directly from the table.</p>
 Row</strong> icon:</p>
 <a class="reference internal image-reference" href="../../_images/user_man_single_user_history_expand_data.png"><img alt="Expand row to display history entry details" class="align-center" src="../../_images/user_man_single_user_history_expand_data.png" style="width: 30em;" />
 </a>
-</section>
-<section id="load-details">
-<h4>Load Details<a class="headerlink" href="#load-details" title="Link to this heading"></a></h4>
-<p>Some entries contain additional nested data. To load extended details, click the
-<strong>Load Details</strong> icon:</p>
-<a class="reference internal image-reference" href="../../_images/user_man_single_user_history_expand_details.png"><img alt="Load detailed history entry information" class="align-center" src="../../_images/user_man_single_user_history_expand_details.png" style="width: 30em;" />
-</a>
-</section>
-<section id="copy-parameter-values">
-<h4>Copy Parameter Values<a class="headerlink" href="#copy-parameter-values" title="Link to this heading"></a></h4>
-<p>To copy the value of any parameter in the expanded history entry, click the
-<strong>Copy</strong> icon located next to the value:</p>
-<a class="reference internal image-reference" href="../../_images/user_man_single_user_history_expand_data_copy_value.png"><img alt="Copy value from history entry" class="align-center" src="../../_images/user_man_single_user_history_expand_data_copy_value.png" style="width: 30em;" />
-</a>
+<ul class="simple">
+<li><p><strong>(1)</strong> — <strong>Expand row</strong> button. Shows or hides the history entry data.</p></li>
+<li><p><strong>(2)</strong> — <strong>Search</strong> field. Searches by keys and values in the history data
+tree.</p></li>
+<li><p><strong>(3)</strong> — <strong>Eye</strong> button. Adds the parameter as a table column. See
+<a class="reference internal" href="#single-user-history-add-parameters-as-table-columns">Add Parameters as Table Columns</a>.</p></li>
+<li><p><strong>(4)</strong> — <strong>Details</strong> block with the detailed history entry data.</p></li>
+<li><p><strong>(5)</strong> — <strong>Copy</strong> button. Copies the parameter value to the clipboard.</p></li>
+</ul>
 <section id="add-parameters-as-table-columns">
-<h5>Add Parameters as Table Columns<a class="headerlink" href="#add-parameters-as-table-columns" title="Link to this heading"></a></h5>
+<span id="single-user-history-add-parameters-as-table-columns"></span><h5>Add Parameters as Table Columns<a class="headerlink" href="#add-parameters-as-table-columns" title="Link to this heading"></a></h5>
 <p>You can add a parameter from the expanded data directly as a new table column.
-To add a parameter to the table, click the <strong>Eye</strong> icon:</p>
-<a class="reference internal image-reference" href="../../_images/user_man_single_user_history_expand_data_visibility.png"><img alt="Add parameter as a table column" class="align-center" src="../../_images/user_man_single_user_history_expand_data_visibility.png" style="width: 30em;" />
-</a>
+To add a parameter to the table, click the <strong>Eye</strong> icon <strong>(3)</strong> next to it.</p>
 </section>
 </section>
 <section id="grouped-history">
@@ -1219,6 +1203,10 @@ Requires the <code class="docutils literal notranslate"><span class="pre">can_cr
 <li><p><strong>(6)</strong> — <strong>Roll up spoilers</strong> button. Collapses all expanded rows. Available
 if at least one row is expanded.</p></li>
 <li><p><strong>(7)</strong> — ID and nickname of the user whose details are displayed.</p></li>
+<li><p><strong>(8)</strong> — drop-down menu with all previously viewed users. Select a user to
+load their details instantly. Works the same way as
+<a class="reference internal" href="#single-user-switching-between-users">Switching Between Users</a> in
+Single User.</p></li>
 </ul>
 <div class="admonition seealso">
 <p class="admonition-title">See also</p>
@@ -1335,7 +1323,7 @@ call payload as a collapsible JSON tree.</p>
   <div class="footer-meta">
     <div class="footer-left">
       <span>© Copyright Gaijin Entertainment 2026.
-        <span class="lastupdated">Last updated on Nov 12, 2026.</span>
+        <span class="lastupdated">Last updated on Nov 26, 2026.</span>
       </span>
     </div>
     
@@ -1369,7 +1357,7 @@ call payload as a collapsible JSON tree.</p>
   <div class="footer-meta">
     <div class="footer-left">
       <span>© Copyright Gaijin Entertainment 2026.
-        <span class="lastupdated">Last updated on Nov 12, 2026.</span>
+        <span class="lastupdated">Last updated on Nov 26, 2026.</span>
       </span>
     </div>
     

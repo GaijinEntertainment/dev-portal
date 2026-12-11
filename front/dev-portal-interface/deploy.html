@@ -195,17 +195,33 @@ configuration sets (tags) to services.</p>
 </a>
 <a class="reference internal image-reference" href="../../_images/deploy_add_tag_modal.png"><img alt="Add tag modal" class="align-center" src="../../_images/deploy_add_tag_modal.png" style="width: 60em;" />
 </a>
+<p>The <strong>Add/Update Tag</strong> dialog has two tabs:</p>
+<ul class="simple">
+<li><p><strong>Basic</strong> — create a tag from a single source, or overwrite an existing tag
+(described below).</p></li>
+<li><p><strong>Advanced</strong> — build a tag from several sources at once, choosing per config
+section which sections come from the current Workspace, from one or more
+existing tags, and from imported JSON. The Advanced tab only creates a new
+tag and has no overwrite. The imported JSON is an object keyed by config
+section name; keys that are not available config names are ignored and not
+offered for selection. Sections selected in more than one Configs list are
+highlighted, and Save is disabled until the duplicates are removed. Each
+section must also be selected unless <strong>With defaults</strong> is enabled, which fills
+unselected sections with default values. Keys in imported JSON do not count
+until selected in the Import Configs list.</p></li>
+</ul>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>To overwrite an existing tag, enter its name manually or select it from the
-list.</p>
+<p>On the <strong>Basic</strong> tab, to overwrite an existing tag, enter its name manually or
+select it from the list.</p>
 <a class="reference internal image-reference" href="../../_images/deploy_overwrite_modal.png"><img alt="Add tag modal" class="align-center" src="../../_images/deploy_overwrite_modal.png" style="width: 25em;" />
 </a>
 </div>
 </section>
 <section id="select-tag-data-source">
 <h3>Select Tag Data Source<a class="headerlink" href="#select-tag-data-source" title="Link to this heading"></a></h3>
-<p>Use the <strong>Source</strong> selector to choose where the tag data should be taken from:</p>
+<p>On the <strong>Basic</strong> tab, use the <strong>Source</strong> selector to choose where the tag data
+should be taken from:</p>
 <ul class="simple">
 <li><p><strong>Use Workspace configs</strong> — use the configs from Workspace to create tag</p></li>
 </ul>
@@ -219,7 +235,7 @@ list.</p>
 </section>
 <section id="edit-tag-data">
 <h3>Edit Tag Data<a class="headerlink" href="#edit-tag-data" title="Link to this heading"></a></h3>
-<p>To modify the tag data use the editor.</p>
+<p>On the <strong>Basic</strong> tab, modify the tag data with the editor.</p>
 <a class="reference internal image-reference" href="../../_images/deploy_insert_data.png"><img alt="Insert data" class="align-center" src="../../_images/deploy_insert_data.png" style="width: 60em;" />
 </a>
 <p>Enable <strong>With defaults</strong> to include default values.</p>
@@ -343,8 +359,7 @@ marked as equal.</p>
 </a>
 <ul class="simple">
 <li><p><strong>Config section</strong> (1) — expands or collapses the diff for the section.</p></li>
-<li><p><strong>Validate</strong> (2) — validates the tag. This button appears if the tag has not
-been validated yet.</p></li>
+<li><p><strong>Validate</strong> (2) — validates the tag. This button appears if the tag has not been validated yet or its validation state is INVALID.</p></li>
 <li><p><strong>Deploy</strong> (3) — starts the deployment. The button becomes available after the tag is validated.</p></li>
 </ul>
 <p>If no tag is currently deployed, the modal window displays the
@@ -485,7 +500,7 @@ selector to display additional unchanged lines.</p>
   <div class="footer-meta">
     <div class="footer-left">
       <span>© Copyright Gaijin Entertainment 2026.
-        <span class="lastupdated">Last updated on Nov 26, 2026.</span>
+        <span class="lastupdated">Last updated on Dec 11, 2026.</span>
       </span>
     </div>
     
@@ -519,7 +534,7 @@ selector to display additional unchanged lines.</p>
   <div class="footer-meta">
     <div class="footer-left">
       <span>© Copyright Gaijin Entertainment 2026.
-        <span class="lastupdated">Last updated on Nov 26, 2026.</span>
+        <span class="lastupdated">Last updated on Dec 11, 2026.</span>
       </span>
     </div>
     
